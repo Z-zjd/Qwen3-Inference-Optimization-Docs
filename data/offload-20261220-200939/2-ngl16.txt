@@ -1,0 +1,5 @@
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 6965 MiB free
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 15 repeating layers to GPU
+load_tensors: offloaded 16/29 layers to GPU
+load_tensors:        CUDA0 model buffer size =   677.56 MiB

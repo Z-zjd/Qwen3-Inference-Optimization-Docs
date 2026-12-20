@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 550" font-family="Arial" font-size="14" fill="#20354c">
+<rect width="850" height="550" fill="white"/>
+<text x="28" y="32" font-size="19">pp256 · prompt (tokens/s)</text>
+<path d="M72 215.0 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="220.0">0</text>
+<path d="M72 184.0 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="189.0">500</text>
+<path d="M72 153.0 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="158.0">1000</text>
+<path d="M72 122.0 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="127.0">1500</text>
+<path d="M72 91.0 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="96.0">2000</text>
+<path d="M72 60.0 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="65.0">2500</text>
+<circle cx="78" cy="195.80462744580606" r="4" fill="#2457ae"/><text x="78" y="237" text-anchor="middle">0</text>
+<circle cx="178" cy="138.49202497674557" r="4" fill="#2457ae"/><text x="178" y="237" text-anchor="middle">4</text>
+<circle cx="278" cy="136.86834160752224" r="4" fill="#2457ae"/><text x="278" y="237" text-anchor="middle">8</text>
+<circle cx="378" cy="128.05996566217516" r="4" fill="#2457ae"/><text x="378" y="237" text-anchor="middle">12</text>
+<circle cx="478" cy="116.49247106626342" r="4" fill="#2457ae"/><text x="478" y="237" text-anchor="middle">16</text>
+<circle cx="578" cy="108.47674291835797" r="4" fill="#2457ae"/><text x="578" y="237" text-anchor="middle">20</text>
+<circle cx="678" cy="84.95190768130425" r="4" fill="#2457ae"/><text x="678" y="237" text-anchor="middle">24</text>
+<circle cx="778" cy="77.0115680635545" r="4" fill="#2457ae"/><text x="778" y="237" text-anchor="middle">28</text>
+<circle cx="803" cy="64.67061900897701" r="4" fill="#2457ae"/><text x="803" y="237" text-anchor="middle">29</text>
+<polyline points="78,195.80462744580606 178,138.49202497674557 278,136.86834160752224 378,128.05996566217516 478,116.49247106626342 578,108.47674291835797 678,84.95190768130425 778,77.0115680635545 803,64.67061900897701" fill="none" stroke="#2457ae" stroke-width="2.5"/>
+<text x="28" y="287" font-size="19">tg64 · generation (tokens/s)</text>
+<path d="M72 470.0 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="475.0">0</text>
+<path d="M72 447.85714285714283 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="452.85714285714283">10</text>
+<path d="M72 425.7142857142857 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="430.7142857142857">20</text>
+<path d="M72 403.57142857142856 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="408.57142857142856">30</text>
+<path d="M72 381.42857142857144 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="386.42857142857144">40</text>
+<path d="M72 359.2857142857143 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="364.2857142857143">50</text>
+<path d="M72 337.1428571428571 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="342.1428571428571">60</text>
+<path d="M72 315.0 H818" stroke="#deE5ed"/><text text-anchor="end" x="60" y="320.0">70</text>
+<circle cx="78" cy="388.91931471673183" r="4" fill="#007968"/><text x="78" y="492" text-anchor="middle">0</text>
+<circle cx="178" cy="371.9403429792699" r="4" fill="#007968"/><text x="178" y="492" text-anchor="middle">4</text>
+<circle cx="278" cy="369.86905982152507" r="4" fill="#007968"/><text x="278" y="492" text-anchor="middle">8</text>
+<circle cx="378" cy="360.9227395147668" r="4" fill="#007968"/><text x="378" y="492" text-anchor="middle">12</text>
+<circle cx="478" cy="353.93562827147434" r="4" fill="#007968"/><text x="478" y="492" text-anchor="middle">16</text>
+<circle cx="578" cy="348.54170272190424" r="4" fill="#007968"/><text x="578" y="492" text-anchor="middle">20</text>
+<circle cx="678" cy="336.5980735489426" r="4" fill="#007968"/><text x="678" y="492" text-anchor="middle">24</text>
+<circle cx="778" cy="340.36439016347606" r="4" fill="#007968"/><text x="778" y="492" text-anchor="middle">28</text>
+<circle cx="803" cy="335.8251078032705" r="4" fill="#007968"/><text x="803" y="492" text-anchor="middle">29</text>
+<polyline points="78,388.91931471673183 178,371.9403429792699 278,369.86905982152507 378,360.9227395147668 478,353.93562827147434 578,348.54170272190424 678,336.5980735489426 778,340.36439016347606 803,335.8251078032705" fill="none" stroke="#007968" stroke-width="2.5"/>
+<text x="425" y="531" text-anchor="middle">Layers on GPU</text></svg>
