@@ -1,0 +1,2 @@
+prompt eval time =     286.99 ms /    89 tokens (    3.22 ms per token,   310.12 tokens per second)
+eval time =    2741.54 ms /    95 runs   (   28.86 ms per token,    34.65 tokens per second)

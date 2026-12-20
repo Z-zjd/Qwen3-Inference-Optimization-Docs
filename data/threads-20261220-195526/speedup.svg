@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Arial" font-size="15" fill="#19334c">
+<rect width="800" height="420" fill="white"/><text x="32" y="35" font-size="21">CPU speedup vs. 1 thread</text>
+<text x="475" y="35" fill="#1157af">pp256 · prompt</text><text x="625" y="35" fill="#ae450e">tg64 · generation</text>
+<path d="M62 352.0 H763" stroke="#e1e8ef"/><text x="27" y="357.0">0×</text>
+<path d="M62 312.0 H763" stroke="#e1e8ef"/><text x="27" y="317.0">1×</text>
+<path d="M62 272.0 H763" stroke="#e1e8ef"/><text x="27" y="277.0">2×</text>
+<path d="M62 232.0 H763" stroke="#e1e8ef"/><text x="27" y="237.0">3×</text>
+<path d="M62 192.0 H763" stroke="#e1e8ef"/><text x="27" y="197.0">4×</text>
+<path d="M62 152.0 H763" stroke="#e1e8ef"/><text x="27" y="157.0">5×</text>
+<path d="M62 112.0 H763" stroke="#e1e8ef"/><text x="27" y="117.0">6×</text>
+<path d="M62 72.0 H763" stroke="#e1e8ef"/><text x="27" y="77.0">7×</text>
+<text x="70" y="378" text-anchor="middle">1</text>
+<text x="115" y="378" text-anchor="middle">2</text>
+<text x="205" y="378" text-anchor="middle">4</text>
+<text x="385" y="378" text-anchor="middle">8</text>
+<text x="565" y="378" text-anchor="middle">12</text>
+<text x="745" y="378" text-anchor="middle">16</text>
+<circle cx="70" cy="312.0" r="5" fill="#1157af"/>
+<circle cx="115" cy="279.29675012696237" r="5" fill="#1157af"/>
+<circle cx="205" cy="233.92029768084973" r="5" fill="#1157af"/>
+<circle cx="385" cy="171.4439653460009" r="5" fill="#1157af"/>
+<circle cx="565" cy="153.86367582842738" r="5" fill="#1157af"/>
+<circle cx="745" cy="136.40048023239464" r="5" fill="#1157af"/>
+<polyline fill="none" stroke="#1157af" stroke-width="2" points="70,312.0 115,279.29675012696237 205,233.92029768084973 385,171.4439653460009 565,153.86367582842738 745,136.40048023239464"/>
+<circle cx="70" cy="312.0" r="3" fill="#ae450e"/>
+<circle cx="115" cy="291.49892155175104" r="3" fill="#ae450e"/>
+<circle cx="205" cy="287.9125493074385" r="3" fill="#ae450e"/>
+<circle cx="385" cy="291.193156704343" r="3" fill="#ae450e"/>
+<circle cx="565" cy="296.23520006942636" r="3" fill="#ae450e"/>
+<circle cx="745" cy="300.8256248442684" r="3" fill="#ae450e"/>
+<polyline fill="none" stroke="#ae450e" stroke-width="2" points="70,312.0 115,291.49892155175104 205,287.9125493074385 385,291.193156704343 565,296.23520006942636 745,300.8256248442684"/>
+<text x="369" y="406">Threads</text></svg>

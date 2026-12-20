@@ -1,0 +1,2 @@
+A student runs a language model on a laptop with eight physical cores and sixteen logical threads. The input is processed as a batch, while new output tokens are generated one at a time. Each step reads a large set of weights. The student notices that adding threads improves prompt processing but can slow down text generation. Explain how memory bandwidth, cache locality, synchronization and simultaneous multithreading could contribute. State which measurements would distinguish these hypotheses.
+Answer:
