@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="Arial" font-size="16" fill="#1d3652">
+<rect width="800" height="380" fill="white"/><text x="26" y="38" font-size="23">Qwen3 · Decode speed (tokens/s)</text>
+<text x="26" y="69" fill="#2253af">256 input tokens</text><text x="220" y="69" fill="#00786a">1024 input tokens</text>
+<text x="28" y="136">0.6B</text>
+<rect x="115" y="98" width="550.0" height="25" fill="#2253af"/><text x="675.0" y="117">116.76</text>
+<rect x="115" y="130" width="543.0992695744089" height="25" fill="#00786a"/><text x="668.0992695744089" y="149">115.29</text>
+<text x="28" y="226">1.7B</text>
+<rect x="115" y="188" width="281.06807253983607" height="25" fill="#2253af"/><text x="406.06807253983607" y="207">59.67</text>
+<rect x="115" y="220" width="261.31750569368927" height="25" fill="#00786a"/><text x="386.31750569368927" y="239">55.47</text>
+<text x="28" y="316">4B</text>
+<rect x="115" y="278" width="128.93024026319102" height="25" fill="#2253af"/><text x="253.93024026319102" y="297">27.37</text>
+<rect x="115" y="310" width="121.66062980758507" height="25" fill="#00786a"/><text x="246.66062980758505" y="329">25.83</text>
+</svg>

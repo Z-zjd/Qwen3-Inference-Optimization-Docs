@@ -1,0 +1,13 @@
+0.00.634.305 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 6965 MiB free
+0.00.720.621 I print_info: model params          = 4.02 B
+0.00.727.851 I load_tensors: offloaded 37/37 layers to GPU
+0.00.727.852 I load_tensors:        CUDA0 model buffer size =     0.00 MiB
+0.00.729.852 I llama_context: flash_attn            = enabled
+0.00.730.327 I llama_kv_cache: size =  288.00 MiB (  2048 cells,  36 layers,  1/1 seqs), K (f16):  144.00 MiB, V (f16):  144.00 MiB
+0.00.801.382 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 6965 MiB free
+0.00.891.419 I print_info: model params          = 4.02 B
+0.01.064.960 I load_tensors: offloaded 37/37 layers to GPU
+0.01.064.965 I load_tensors:        CUDA0 model buffer size =  2375.91 MiB
+0.02.066.144 I llama_context: flash_attn            = enabled
+0.02.075.750 I llama_kv_cache: size =  288.00 MiB (  2048 cells,  36 layers,  1/1 seqs), K (f16):  144.00 MiB, V (f16):  144.00 MiB
+0.02.162.203 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'

@@ -1,0 +1,98 @@
+[
+  {
+    "question": "1 KiB 等于多少字节",
+    "expected": 1024,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "一个字节有多少位",
+    "expected": 8,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "无符号8位整数最大值",
+    "expected": 255,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "4位二进制补码的最小整数",
+    "expected": -8,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "二进制101101转为十进制",
+    "expected": 45,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "十六进制2F转为十进制",
+    "expected": 47,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "32位数据总线每次传输多少字节",
+    "expected": 4,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "64 KiB缓存每行64字节，共多少行",
+    "expected": 1024,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "2 GHz处理器每秒有多少亿个周期",
+    "expected": 20,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "运行100条指令共耗时250周期，平均CPI是多少",
+    "expected": 2.5,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "地址线共16条，按字节寻址，最大寻址空间为多少KiB",
+    "expected": 64,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "4 KiB页内偏移需要多少位",
+    "expected": 12,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "有8个寄存器，编码寄存器编号至少需要几位",
+    "expected": 3,
+    "output": "3",
+    "correct": true
+  },
+  {
+    "question": "200个FP16权重仅数据占多少字节",
+    "expected": 400,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "单精度IEEE754浮点数的阶码占几位",
+    "expected": 8,
+    "output": "3",
+    "correct": false
+  },
+  {
+    "question": "优化前耗时90秒，优化后30秒，加速比是多少",
+    "expected": 3,
+    "output": "3",
+    "correct": true
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "question": "1 KiB 等于多少字节",
+    "expected": 1024,
+    "output": "2^10 = 1024，因此 1 KiB 等于 102",
+    "correct": false
+  },
+  {
+    "question": "一个字节有多少位",
+    "expected": 8,
+    "output": "8",
+    "correct": true
+  },
+  {
+    "question": "无符号8位整数最大值",
+    "expected": 255,
+    "output": "255",
+    "correct": true
+  },
+  {
+    "question": "4位二进制补码的最小整数",
+    "expected": -8,
+    "output": "4位二进制补码的最小整数是 **-7**。\n\n最终答案：**-7**",
+    "correct": false
+  },
+  {
+    "question": "二进制101101转为十进制",
+    "expected": 45,
+    "output": "101101（二进制）转换为十进制的步骤如下：\n\n- 从右",
+    "correct": false
+  },
+  {
+    "question": "十六进制2F转为十进制",
+    "expected": 47,
+    "output": "47",
+    "correct": true
+  },
+  {
+    "question": "32位数据总线每次传输多少字节",
+    "expected": 4,
+    "output": "2\n\n解析：32位数据总线每次传输的数据量是32位，即4字节。",
+    "correct": false
+  },
+  {
+    "question": "64 KiB缓存每行64字节，共多少行",
+    "expected": 1024,
+    "output": "64 KiB = 64 × 1024 B = 65536 B",
+    "correct": false
+  },
+  {
+    "question": "2 GHz处理器每秒有多少亿个周期",
+    "expected": 20,
+    "output": "2,000,000,000",
+    "correct": false
+  },
+  {
+    "question": "运行100条指令共耗时250周期，平均CPI是多少",
+    "expected": 2.5,
+    "output": "平均CPI = 总周期数 / 总指令数 = 250 / 100 =",
+    "correct": false
+  },
+  {
+    "question": "地址线共16条，按字节寻址，最大寻址空间为多少KiB",
+    "expected": 64,
+    "output": "地址线共16条，按字节寻址，最大寻址空间为：\n\n$$\n16 \\",
+    "correct": false
+  },
+  {
+    "question": "4 KiB页内偏移需要多少位",
+    "expected": 12,
+    "output": "12",
+    "correct": true
+  },
+  {
+    "question": "有8个寄存器，编码寄存器编号至少需要几位",
+    "expected": 3,
+    "output": "6位",
+    "correct": false
+  },
+  {
+    "question": "200个FP16权重仅数据占多少字节",
+    "expected": 400,
+    "output": "4000",
+    "correct": false
+  },
+  {
+    "question": "单精度IEEE754浮点数的阶码占几位",
+    "expected": 8,
+    "output": "12",
+    "correct": false
+  },
+  {
+    "question": "优化前耗时90秒，优化后30秒，加速比是多少",
+    "expected": 3,
+    "output": "加速比是优化前时间与优化后时间的比值。\n\n优化前时间：90秒  \n优化后",
+    "correct": false
+  }
+]
