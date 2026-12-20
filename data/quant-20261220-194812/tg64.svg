@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" font-family="Arial" font-size="16" fill="#15304a">
+<rect width="100%" height="100%" fill="white"/><text x="24" y="36" font-size="22">Qwen3-1.7B / tg64 · tokens/s</text>
+<text x="24" y="81">F16 CPU</text><rect x="164" y="65" width="105.61675863770802" height="21" fill="#1962ae"/><text x="280.616758637708" y="81">12.05</text>
+<text x="24" y="121">F16 GPU</text><rect x="164" y="105" width="456.48924457382776" height="21" fill="#008479"/><text x="631.4892445738278" y="121">52.10</text>
+<text x="24" y="161">Q8_0 CPU</text><rect x="164" y="145" width="206.98322723582618" height="21" fill="#1962ae"/><text x="381.9832272358262" y="161">23.62</text>
+<text x="24" y="201">Q8_0 GPU</text><rect x="164" y="185" width="405.53137023142375" height="21" fill="#008479"/><text x="580.5313702314238" y="201">46.28</text>
+<text x="24" y="241">Q6_K CPU</text><rect x="164" y="225" width="263.1929653776416" height="21" fill="#1962ae"/><text x="438.1929653776416" y="241">30.04</text>
+<text x="24" y="281">Q6_K GPU</text><rect x="164" y="265" width="447.0611207473079" height="21" fill="#008479"/><text x="622.0611207473079" y="281">51.02</text>
+<text x="24" y="321">Q5_K_M CPU</text><rect x="164" y="305" width="291.63643698344515" height="21" fill="#1962ae"/><text x="466.63643698344515" y="321">33.28</text>
+<text x="24" y="361">Q5_K_M GPU</text><rect x="164" y="345" width="428.9816143152956" height="21" fill="#008479"/><text x="603.9816143152956" y="361">48.96</text>
+<text x="24" y="401">Q4_K_M CPU</text><rect x="164" y="385" width="319.8964238583491" height="21" fill="#1962ae"/><text x="494.8964238583491" y="401">36.51</text>
+<text x="24" y="441">Q4_K_M GPU</text><rect x="164" y="425" width="490.0" height="21" fill="#008479"/><text x="665.0" y="441">55.92</text>
+</svg>
