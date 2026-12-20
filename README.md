@@ -20,3 +20,5 @@
 每次实验在 data 下按日期和配置保存测量数据，在 logs 记录命令、版本和异常。讨论记录放在 meetings，参考资料与许可放在 sources，报告和演示稿分别放在 report 和 slides。组员使用本人账号提交，公开前检查个人信息及材料授权。
 
 [实验方案](plan.md)
+
+[环境与来源](sources/environment.md)
