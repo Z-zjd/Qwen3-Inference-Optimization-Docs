@@ -71,10 +71,19 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m optimizer.roofline --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/roofline"  --code-commit 1a8543e23
 ```
 
+## 内部 PR 与远端
+
+本人 GitHub 用户名：`xue9961`。由于 `xue9961` 对 `Z-zjd` 两个仓库当前只有读取权限（`push: false`），已 fork 至 `xue9961` 并从 fork 发起内部 PR：
+
+* 核心仓库 PR：https://github.com/Z-zjd/llama.cpp/pull/1 （base `Z-zjd/llama.cpp:master` ← compare `xue9961:feature/optimizer`）
+* 资料仓库 PR：https://github.com/Z-zjd/Qwen3-Inference-Optimization-Docs/pull/1 （base `Z-zjd/Qwen3-Inference-Optimization-Docs:main` ← compare `xue9961:docs/optimizer`）
+
+本地 `origin` 仍指向 `Z-zjd` 仓库，新增 `fork` 指向 `xue9961` 的 fork；`feature/optimizer` 与 `docs/optimizer` 跟踪 `fork` 对应分支。
+
 ## 交接状态与限制
 
 * 共享接口 v1 与命令预览可在 Python 进程内直接调用，无 FastAPI/网络/GPU/SQLite 依赖；未执行任何 `llama-bench` 命令，只生成参数列表。
-* 已在本地以 Python 3.12.10 复核 50 项单元测试全部通过（含 `QWEN_DATA_ROOT` 真实数据集成测试）；组长仍应在实验机运行 `cuda124/llama-bench.exe` 核对 1400/1536 MiB 推荐配置的真实启动与卸载。
+* 已在本地以 Python 3.12.10（另用 3.13.14 复核）运行 50 项单元测试全部通过（含 `QWEN_DATA_ROOT` 真实数据集成测试）；组长仍应在实验机运行 `cuda124/llama-bench.exe` 核对 1400/1536 MiB 推荐配置的真实启动与卸载。
 * 带宽实测（CPU 主存、GPU 显存、PCIe）尚未在 RTX 4060 实验机执行，`bandwidth_measurements.csv` 实测栏为空并标注“待组长复测”；Roofline 目前使用标称/假设峰值，不能写成实测瓶颈结论。
 * 质量复评的 9 条待复核项尚未人工核验；`manual_review.csv` 未填写复核人，不把 AI 初评冒充人工结论。
-* AI 使用说明：AI 辅助编写数据校验、寻优、质量规则、带宽测量与 Roofline 脚本及文档草稿；本人通过逐项单元测试、真实数据复算、输出抽查与 `git diff` 检查后提交。未代签其他组员，未修改既有作者，未强推主分支。
+* AI 使用说明：AI 辅助编写数据校验、寻优、质量规则、带宽测量与 Roofline 脚本及文档草稿；提交前已执行 50 项单元测试、真实数据复算、输出抽查与 `git diff` 检查。组员一需在提交验收前自行复核上述结果并确认；未代签其他组员，未修改既有作者，未强推主分支，未替组长提交上游 PR。
