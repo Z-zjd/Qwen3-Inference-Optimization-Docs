@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Arial" font-size="16" fill="#16344c">
+<rect width="760" height="350" fill="white"/><text x="28" y="39" font-size="22">Speedup vs. CPU (8 threads)</text>
+<text x="480" y="38" fill="#204dc0">pp256</text><text x="595" y="38" fill="#00795c">tg64</text>
+<text x="28" y="101">CPU</text>
+<rect x="118" y="72" width="67.53856792933622" height="22" fill="#204dc0"/><text x="197.53856792933624" y="89">1.00×</text>
+<rect x="118" y="101" width="67.53856792933622" height="22" fill="#00795c"/><text x="197.53856792933624" y="118">1.00×</text>
+<text x="28" y="192">Vulkan</text>
+<rect x="118" y="163" width="139.25195780459143" height="22" fill="#204dc0"/><text x="269.2519578045914" y="180">2.06×</text>
+<rect x="118" y="192" width="103.19789250728026" height="22" fill="#00795c"/><text x="233.19789250728024" y="209">1.53×</text>
+<text x="28" y="283">CUDA</text>
+<rect x="118" y="254" width="530.0" height="22" fill="#204dc0"/><text x="660.0" y="271">7.85×</text>
+<rect x="118" y="283" width="113.85253564237266" height="22" fill="#00795c"/><text x="243.85253564237266" y="300">1.69×</text>
+</svg>
