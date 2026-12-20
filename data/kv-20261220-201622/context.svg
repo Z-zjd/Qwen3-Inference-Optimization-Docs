@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 590" font-family="Arial" font-size="14" fill="#1b3045">
+<rect width="850" height="590" fill="white"/>
+<text x="32" y="33" font-size="19">TTFT (ms, log scale)</text>
+<path d="M82 246.0 H808" stroke="#dae2ec"/><text x="70" y="251.0" text-anchor="end">32</text>
+<path d="M82 224.0 H808" stroke="#dae2ec"/><text x="70" y="229.0" text-anchor="end">64</text>
+<path d="M82 202.0 H808" stroke="#dae2ec"/><text x="70" y="207.0" text-anchor="end">128</text>
+<path d="M82 180.0 H808" stroke="#dae2ec"/><text x="70" y="185.0" text-anchor="end">256</text>
+<path d="M82 158.0 H808" stroke="#dae2ec"/><text x="70" y="163.0" text-anchor="end">512</text>
+<path d="M82 136.0 H808" stroke="#dae2ec"/><text x="70" y="141.0" text-anchor="end">1024</text>
+<path d="M82 114.0 H808" stroke="#dae2ec"/><text x="70" y="119.0" text-anchor="end">2048</text>
+<path d="M82 92.0 H808" stroke="#dae2ec"/><text x="70" y="97.0" text-anchor="end">4096</text>
+<path d="M82 70.0 H808" stroke="#dae2ec"/><text x="70" y="75.0" text-anchor="end">8192</text>
+<text x="92" y="269" text-anchor="middle">128</text>
+<text x="208" y="269" text-anchor="middle">256</text>
+<text x="324" y="269" text-anchor="middle">512</text>
+<text x="440" y="269" text-anchor="middle">1024</text>
+<text x="556" y="269" text-anchor="middle">2048</text>
+<text x="672" y="269" text-anchor="middle">4096</text>
+<text x="788" y="269" text-anchor="middle">8192</text>
+<text x="470" y="33" fill="#1956bc">F16</text>
+<circle cx="92" cy="197.11830024880163" r="3.5" fill="#1956bc"/>
+<circle cx="208" cy="194.9488075703284" r="3.5" fill="#1956bc"/>
+<circle cx="324" cy="184.20658152447777" r="3.5" fill="#1956bc"/>
+<circle cx="440" cy="152.23623621020158" r="3.5" fill="#1956bc"/>
+<circle cx="556" cy="134.93558563304526" r="3.5" fill="#1956bc"/>
+<circle cx="672" cy="115.07623085116703" r="3.5" fill="#1956bc"/>
+<circle cx="788" cy="89.9764960520219" r="3.5" fill="#1956bc"/>
+<polyline points="92,197.11830024880163 208,194.9488075703284 324,184.20658152447777 440,152.23623621020158 556,134.93558563304526 672,115.07623085116703 788,89.9764960520219" fill="none" stroke="#1956bc" stroke-width="2"/>
+<text x="580" y="33" fill="#008373">Q8_0</text>
+<circle cx="92" cy="199.3142073966295" r="3.5" fill="#008373"/>
+<circle cx="208" cy="197.88835304656556" r="3.5" fill="#008373"/>
+<circle cx="324" cy="184.3063815877384" r="3.5" fill="#008373"/>
+<circle cx="440" cy="160.37497470966" r="3.5" fill="#008373"/>
+<circle cx="556" cy="136.29097554399647" r="3.5" fill="#008373"/>
+<circle cx="672" cy="113.91281613772162" r="3.5" fill="#008373"/>
+<circle cx="788" cy="88.78576698223398" r="3.5" fill="#008373"/>
+<polyline points="92,199.3142073966295 208,197.88835304656556 324,184.3063815877384 440,160.37497470966 556,136.29097554399647 672,113.91281613772162 788,88.78576698223398" fill="none" stroke="#008373" stroke-width="2"/>
+<text x="690" y="33" fill="#c15212">Q4_0</text>
+<circle cx="92" cy="210.4041885410972" r="3.5" fill="#c15212"/>
+<circle cx="208" cy="199.6393367254121" r="3.5" fill="#c15212"/>
+<circle cx="324" cy="184.30753179245443" r="3.5" fill="#c15212"/>
+<circle cx="440" cy="161.75866549382948" r="3.5" fill="#c15212"/>
+<circle cx="556" cy="138.11991622554942" r="3.5" fill="#c15212"/>
+<circle cx="672" cy="113.08547465193263" r="3.5" fill="#c15212"/>
+<circle cx="788" cy="88.17982504405575" r="3.5" fill="#c15212"/>
+<polyline points="92,210.4041885410972 208,199.6393367254121 324,184.30753179245443 440,161.75866549382948 556,138.11991622554942 672,113.08547465193263 788,88.17982504405575" fill="none" stroke="#c15212" stroke-width="2"/>
+<text x="32" y="297" font-size="19">Decode (tokens/s)</text>
+<path d="M82 510.0 H808" stroke="#dae2ec"/><text x="70" y="515.0" text-anchor="end">35</text>
+<path d="M82 474.8 H808" stroke="#dae2ec"/><text x="70" y="479.8" text-anchor="end">40</text>
+<path d="M82 439.6 H808" stroke="#dae2ec"/><text x="70" y="444.6" text-anchor="end">45</text>
+<path d="M82 404.4 H808" stroke="#dae2ec"/><text x="70" y="409.4" text-anchor="end">50</text>
+<path d="M82 369.2 H808" stroke="#dae2ec"/><text x="70" y="374.2" text-anchor="end">55</text>
+<path d="M82 334.0 H808" stroke="#dae2ec"/><text x="70" y="339.0" text-anchor="end">60</text>
+<text x="92" y="533" text-anchor="middle">128</text>
+<text x="208" y="533" text-anchor="middle">256</text>
+<text x="324" y="533" text-anchor="middle">512</text>
+<text x="440" y="533" text-anchor="middle">1024</text>
+<text x="556" y="533" text-anchor="middle">2048</text>
+<text x="672" y="533" text-anchor="middle">4096</text>
+<text x="788" y="533" text-anchor="middle">8192</text>
+<circle cx="92" cy="365.1654465777477" r="3.5" fill="#1956bc"/>
+<circle cx="208" cy="347.35958852020053" r="3.5" fill="#1956bc"/>
+<circle cx="324" cy="372.3187417407474" r="3.5" fill="#1956bc"/>
+<circle cx="440" cy="374.132824705252" r="3.5" fill="#1956bc"/>
+<circle cx="556" cy="408.75746513139774" r="3.5" fill="#1956bc"/>
+<circle cx="672" cy="427.03691716558376" r="3.5" fill="#1956bc"/>
+<circle cx="788" cy="475.50788747848765" r="3.5" fill="#1956bc"/>
+<polyline points="92,365.1654465777477 208,347.35958852020053 324,372.3187417407474 440,374.132824705252 556,408.75746513139774 672,427.03691716558376 788,475.50788747848765" fill="none" stroke="#1956bc" stroke-width="2"/>
+<circle cx="92" cy="363.9017940821028" r="3.5" fill="#008373"/>
+<circle cx="208" cy="368.4045374615782" r="3.5" fill="#008373"/>
+<circle cx="324" cy="382.2336521253182" r="3.5" fill="#008373"/>
+<circle cx="440" cy="384.4540445507797" r="3.5" fill="#008373"/>
+<circle cx="556" cy="398.85639678259236" r="3.5" fill="#008373"/>
+<circle cx="672" cy="465.0153935146361" r="3.5" fill="#008373"/>
+<circle cx="788" cy="508.59565237450846" r="3.5" fill="#008373"/>
+<polyline points="92,363.9017940821028 208,368.4045374615782 324,382.2336521253182 440,384.4540445507797 556,398.85639678259236 672,465.0153935146361 788,508.59565237450846" fill="none" stroke="#008373" stroke-width="2"/>
+<circle cx="92" cy="361.23099976684114" r="3.5" fill="#c15212"/>
+<circle cx="208" cy="367.03392730954886" r="3.5" fill="#c15212"/>
+<circle cx="324" cy="350.50287205180155" r="3.5" fill="#c15212"/>
+<circle cx="440" cy="376.9540539775651" r="3.5" fill="#c15212"/>
+<circle cx="556" cy="405.24449518358665" r="3.5" fill="#c15212"/>
+<circle cx="672" cy="454.47955358622494" r="3.5" fill="#c15212"/>
+<circle cx="788" cy="508.7212227515247" r="3.5" fill="#c15212"/>
+<polyline points="92,361.23099976684114 208,367.03392730954886 324,350.50287205180155 440,376.9540539775651 556,405.24449518358665 672,454.47955358622494 788,508.7212227515247" fill="none" stroke="#c15212" stroke-width="2"/>
+<text x="425" y="570" text-anchor="middle">Input tokens (doubling)</text></svg>

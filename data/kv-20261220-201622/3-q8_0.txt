@@ -1,0 +1,17 @@
+0.00.690.124 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 6965 MiB free
+0.00.788.950 I load_tensors: offloaded 29/29 layers to GPU
+0.00.790.920 I llama_context: flash_attn            = enabled
+0.00.791.387 I llama_kv_cache: size =  490.88 MiB (  8448 cells,  28 layers,  1/1 seqs), K (q8_0):  245.44 MiB, V (q8_0):  245.44 MiB
+0.00.864.795 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 6965 MiB free
+0.01.054.845 I load_tensors: offloaded 29/29 layers to GPU
+0.01.537.984 I llama_context: flash_attn            = enabled
+0.01.553.936 I llama_kv_cache: size =  490.88 MiB (  8448 cells,  28 layers,  1/1 seqs), K (q8_0):  245.44 MiB, V (q8_0):  245.44 MiB
+0.01.615.242 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8448, kv_unified = 'false'
+0.01.792.168 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 8448, n_keep = 0, task.n_tokens = 256
+0.03.018.447 I slot   operator(): id  0 | task 65 | new prompt, n_ctx_slot = 8448, n_keep = 0, task.n_tokens = 2048
+0.05.217.122 I slot   operator(): id  0 | task 130 | new prompt, n_ctx_slot = 8448, n_keep = 0, task.n_tokens = 256
+0.06.487.333 I slot   operator(): id  0 | task 195 | new prompt, n_ctx_slot = 8448, n_keep = 0, task.n_tokens = 128
+0.07.671.307 I slot   operator(): id  0 | task 260 | new prompt, n_ctx_slot = 8448, n_keep = 0, task.n_tokens = 8192
+0.14.009.016 I slot   operator(): id  0 | task 328 | new prompt, n_ctx_slot = 8448, n_keep = 0, task.n_tokens = 4096
+0.17.811.636 I slot   operator(): id  0 | task 394 | new prompt, n_ctx_slot = 8448, n_keep = 0, task.n_tokens = 1024
+0.19.441.460 I slot   operator(): id  0 | task 459 | new prompt, n_ctx_slot = 8448, n_keep = 0, task.n_tokens = 512
