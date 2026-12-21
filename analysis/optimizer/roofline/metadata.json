@@ -1,0 +1,9 @@
+{
+  "code_commit": "1a8543e23",
+  "weight_bytes": 1282445408,
+  "pp256_ai": 174.188,
+  "tg64_ai": 2.68,
+  "gpu_ridge": 56.875,
+  "results": 6,
+  "peaks_status": "nominal_or_assumed_not_measured"
+}

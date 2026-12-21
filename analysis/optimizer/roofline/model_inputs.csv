@@ -1,0 +1,16 @@
+类别,参数,符号,数值,单位,来源与说明
+模型,模型名称,model,Qwen3-1.7B,-,实验三固定模型
+模型,隐藏层数,L,28,层,Qwen/Qwen3-1.7B config.json @ 70d244c
+模型,hidden_size,d,2048,元素,同上 config.json
+模型,intermediate_size,f,6144,元素,同上 config.json
+模型,注意力头数,H,16,个,同上 config.json
+模型,KV 头数,H_kv,8,个,同上 config.json
+模型,每头维度,D,128,元素,同上 config.json
+模型,词表大小,V,151936,词,同上 config.json
+模型,tie_word_embeddings,tied,True,-,lm_head 与嵌入共享权重
+模型,Q4_K_M 文件字节数,W,1282445408,字节,quant-20261220-194812/manifest.json（1223.0 MiB）
+运行,CUDA/Vulkan 线程数,t,8,线程,实验三固定 8 线程
+运行,pp256 输入 token 数,S,256,token,实验三 llama-bench pp256
+运行,tg64 生成 token 数,G,64,token,实验三 llama-bench tg64
+运行,KV cache 元素字节,b_kv,2,字节/元素,F16（实验三默认）
+运行,层间激活估算字节,b_act,2,字节/元素,F16 粗估，忽略 FFN 中间激活与算子融合
