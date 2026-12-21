@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13" fill="#1f2937">
 <rect width="880" height="560" fill="#ffffff"/>
 <text x="42" y="32" font-size="20" font-weight="bold">带宽/算力上界与观测吞吐（tokens/s，对数轴）</text>
-<text x="42" y="52" font-size="12" fill="#4b5563">GPU 线为 min(P_peak, B×I) 标称上界；CPU 仅有带宽边界，FP32 算力峰值缺口未画</text>
+<text x="42" y="52" font-size="12" fill="#4b5563">GPU 线为 min(P_peak, B×I) 模型输入上界；CPU 未提供峰值时仅用带宽边界</text>
 <text x="42" y="78" font-size="15" font-weight="bold">pp256（输入处理，256 token）</text>
 <path d="M170.0 88 V256" stroke="#e5e7eb"/>
 <text x="170.0" y="274" text-anchor="middle" font-size="11">10</text>
@@ -46,5 +46,5 @@
 <rect x="-51.7" y="424" width="395.9" height="20" rx="3" fill="#1d4ed8" opacity="0.86"/>
 <text x="158" y="439" text-anchor="end" font-size="12">CUDA</text>
 <text x="350.2" y="439" font-size="11.5" fill="#1d4ed8">61.1（30.7% 上界）</text>
-<text x="440" y="545" text-anchor="middle" font-size="12">观测吞吐为实验三三轮均值；上界依赖标称峰值，不是实测带宽</text>
+<text x="440" y="545" text-anchor="middle" font-size="12">观测吞吐为实验三三轮均值；上界依赖模型输入峰值，不是实测带宽</text>
 </svg>

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "code_commit": "1a8543e23",
+  "code_commit": "eb8bae93c",
   "source_throughput": "backends-20261220-200541/runs.csv",
   "source_weight": "quant-20261220-194812/manifest.json",
   "weight_quant": "Q4_K_M",
@@ -58,12 +58,12 @@
     "gpu": {
       "flops_tflops": 14.56,
       "bandwidth_gbps": 256.0,
-      "status": "标称值，非实测"
+      "status": "标称值，非实测 / 标称值，非实测"
     },
     "cpu": {
       "flops_tflops": null,
       "bandwidth_gbps": 83.2,
-      "status": "算力峰值缺口；带宽为假设/标称，非实测"
+      "status": "CPU 算力峰值缺口 / 双通道 DDR5-5200 假设，非实测"
     }
   },
   "results": [
@@ -137,7 +137,7 @@
       "achieved_effective_flops_tflops": 2.3288,
       "achieved_bandwidth_gbps": 13.369,
       "percent_of_ceiling": 15.99,
-      "peak_status_note": "标称峰值，非实测"
+      "peak_status_note": "模型输入峰值，非实测"
     },
     {
       "backend": "vulkan",
@@ -161,7 +161,7 @@
       "achieved_effective_flops_tflops": 0.191,
       "achieved_bandwidth_gbps": 71.247,
       "percent_of_ceiling": 27.83,
-      "peak_status_note": "标称带宽，非实测"
+      "peak_status_note": "模型输入带宽，非实测"
     },
     {
       "backend": "cuda",
@@ -185,7 +185,7 @@
       "achieved_effective_flops_tflops": 8.8635,
       "achieved_bandwidth_gbps": 50.885,
       "percent_of_ceiling": 60.88,
-      "peak_status_note": "标称峰值，非实测"
+      "peak_status_note": "模型输入峰值，非实测"
     },
     {
       "backend": "cuda",
@@ -209,7 +209,7 @@
       "achieved_effective_flops_tflops": 0.2107,
       "achieved_bandwidth_gbps": 78.603,
       "percent_of_ceiling": 30.7,
-      "peak_status_note": "标称带宽，非实测"
+      "peak_status_note": "模型输入带宽，非实测"
     }
   ]
 }

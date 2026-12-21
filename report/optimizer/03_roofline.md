@@ -86,3 +86,7 @@ nvcc -O3 -arch=sm_89 course-qwen/optimizer/gpu_bandwidth.cu -o gpu_bandwidth.exe
 * 没有内核级计数器/带宽实测，无法把差距归因为单一瓶颈；文中“算力受限/带宽受限”仅是按标称 Roofline 的区域分类，不是已确认瓶颈。
 * 复算命令：`python -m optimizer.roofline --data-root <DATA_ROOT> --out <OUT_DIR> --code-commit <SHORT_SHA>`；完整机器可读假设与结果见 `roofline_model.json` 与 `summary.md`。
 * AI 辅助编写带宽程序和建模脚本；核验方式为 50 项单元测试中的阶段模型精确数值、SVG XML 解析、CPU 带宽契约测试，以及真实实验三 CSV 复算；所有待实测项明确标注，组员一需复核确认。
+
+## 合并后复测
+
+使用 200 GB/s 的 GPU 带宽、10 TFLOP/s 的 GPU 算力、60 GB/s 的 CPU 带宽和 1 TFLOP/s 的 CPU 算力进行参数传递测试，GPU 拐点为 50 FLOP/B。测试值仅用于校验图表和参数表。归档结果仍使用默认理论值，实测数据需另行采集。
