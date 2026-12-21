@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 580" font-family="Arial, Microsoft YaHei, sans-serif" font-size="13" fill="#1f2937">
 <rect width="880" height="580" fill="#ffffff"/>
 <text x="46" y="34" font-size="20" font-weight="bold">RTX 4060 Laptop Roofline · Qwen3-1.7B Q4_K_M</text>
-<text x="46" y="54" font-size="12" fill="#4b5563">峰值与带宽为模型输入（非实测）；点为实验三观测吞吐 × 估算运算量，有效 FLOP/s 为估算</text>
+<text x="46" y="54" font-size="12" fill="#4b5563">输入参数来源见 peak_inputs.csv。观测点为实验三吞吐 × 估算运算量。</text>
 <path d="M92.0 66 V500" stroke="#e5e7eb" stroke-width="1"/>
 <text x="92.0" y="520" text-anchor="middle" font-size="12">0.1</text>
 <path d="M204.0 66 V500" stroke="#e5e7eb" stroke-width="1"/>
@@ -23,11 +23,11 @@
 <path d="M92 66 V500 H540" fill="none" stroke="#374151" stroke-width="1.5"/>
 <text x="316.0" y="562" text-anchor="middle" font-size="13">算术强度 I（估算 FLOP/Byte，对数轴）</text>
 <text x="18" y="283.0" text-anchor="middle" font-size="13" transform="rotate(-90 18 283.0)">有效算力（估算 FLOP/s，对数轴）</text>
-<line x1="92.0" y1="452.1" x2="400.6" y2="129.0" stroke="#9b2c2c" stroke-width="2.5"/>
-<line x1="400.6" y1="129.0" x2="540" y2="129.0" stroke="#9b2c2c" stroke-width="2.5"/>
-<line x1="400.6" y1="66" x2="400.6" y2="500" stroke="#9b2c2c" stroke-width="1.2" stroke-dasharray="5 5"/>
-<text x="406.6" y="82" font-size="11" fill="#9b2c2c">拐点 56.9 FLOP/B</text>
-<text x="100.0" y="442.1" font-size="12" fill="#9b2c2c">带宽上界 B×I（B=256 GB/s）</text>
+<line x1="92.0" y1="455.1" x2="403.4" y2="129.0" stroke="#9b2c2c" stroke-width="2.5"/>
+<line x1="403.4" y1="129.0" x2="540" y2="129.0" stroke="#9b2c2c" stroke-width="2.5"/>
+<line x1="403.4" y1="66" x2="403.4" y2="500" stroke="#9b2c2c" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="409.4" y="82" font-size="11" fill="#9b2c2c">拐点 60.3 FLOP/B</text>
+<text x="100.0" y="445.1" font-size="12" fill="#9b2c2c">带宽上界 B×I（B=241.454 GB/s）</text>
 <text x="532" y="121.0" text-anchor="end" font-size="12" fill="#9b2c2c">FP32 峰值 14.56 TFLOP/s</text>
 <rect x="449.5" y="216.8" width="11" height="11" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
 <text x="393.0" y="242.3" font-size="11.5" fill="#0f766e">VULKAN pp256 · 2.33 TFLOP/s</text>
@@ -38,7 +38,7 @@
 <circle cx="252.0" cy="344.7" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
 <text x="262.0" y="328.7" font-size="11.5" fill="#1d4ed8">CUDA tg64 · 0.21 TFLOP/s</text>
 <rect x="642" y="70" width="205" height="112" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
-<line x1="650" y1="90" x2="680" y2="90" stroke="#9b2c2c" stroke-width="2.5"/><text x="688" y="94" font-size="12">模型输入上界（未实测）</text>
+<line x1="650" y1="90" x2="680" y2="90" stroke="#9b2c2c" stroke-width="2.5"/><text x="688" y="94" font-size="12">模型上界</text>
 <circle cx="660" cy="118" r="5" fill="#1d4ed8"/><text x="688" y="122" font-size="12">CUDA 观测点</text>
 <rect x="655" y="135" width="10" height="10" fill="#0f766e"/><text x="688" y="144" font-size="12">Vulkan 观测点</text>
 <text x="650" y="168" font-size="11" fill="#4b5563">CPU 上界另见</text>

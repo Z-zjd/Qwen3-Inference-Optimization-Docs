@@ -1,9 +1,9 @@
 {
-  "code_commit": "eb8bae93c",
+  "code_commit": "d6d1690b1",
   "weight_bytes": 1282445408,
   "pp256_ai": 174.188,
   "tg64_ai": 2.68,
-  "gpu_ridge": 56.875,
+  "gpu_ridge": 60.301,
   "results": 6,
-  "peaks_status": "nominal_or_assumed_not_measured"
+  "peaks_status": "measured_read_bandwidth_model_compute"
 }

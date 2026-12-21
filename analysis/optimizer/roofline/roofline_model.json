@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "code_commit": "eb8bae93c",
+  "code_commit": "d6d1690b1",
   "source_throughput": "backends-20261220-200541/runs.csv",
   "source_weight": "quant-20261220-194812/manifest.json",
   "weight_quant": "Q4_K_M",
@@ -57,13 +57,13 @@
   "peaks": {
     "gpu": {
       "flops_tflops": 14.56,
-      "bandwidth_gbps": 256.0,
-      "status": "标称值，非实测 / 标称值，非实测"
+      "bandwidth_gbps": 241.454,
+      "status": "标称值，非实测 / 实测读带宽（中位数）"
     },
     "cpu": {
       "flops_tflops": null,
-      "bandwidth_gbps": 83.2,
-      "status": "CPU 算力峰值缺口 / 双通道 DDR5-5200 假设，非实测"
+      "bandwidth_gbps": 47.972,
+      "status": "CPU 算力峰值缺口 / 实测读带宽（中位数）"
     }
   },
   "results": [
@@ -79,16 +79,18 @@
       "flops_per_token": 3499622400.0,
       "bytes_per_token": 20091024.375,
       "peak_flops_tflops_nominal": "",
-      "peak_bandwidth_gbps_nominal": 83.2,
+      "peak_bandwidth_gbps_nominal": "",
+      "bandwidth_gbps_input": 47.972,
+      "bandwidth_status": "实测读带宽（中位数）",
       "compute_bound_tokens_s": "",
-      "bandwidth_bound_tokens_s": 4141.153,
-      "roofline_ceiling_tokens_s": 4141.153,
+      "bandwidth_bound_tokens_s": 2387.733,
+      "roofline_ceiling_tokens_s": 2387.733,
       "limiting_bound": "带宽边界（算力峰值缺口）",
       "observed_tokens_s": 322.747,
       "achieved_flops": 1129492630732.8,
       "achieved_effective_flops_tflops": 1.1295,
       "achieved_bandwidth_gbps": 6.484,
-      "percent_of_ceiling": 7.79,
+      "percent_of_ceiling": 13.52,
       "peak_status_note": "CPU 算力峰值缺口；仅带宽边界，非完整 Roofline 上界"
     },
     {
@@ -103,16 +105,18 @@
       "flops_per_token": 3448127488.0,
       "bytes_per_token": 1286402144.0,
       "peak_flops_tflops_nominal": "",
-      "peak_bandwidth_gbps_nominal": 83.2,
+      "peak_bandwidth_gbps_nominal": "",
+      "bandwidth_gbps_input": 47.972,
+      "bandwidth_status": "实测读带宽（中位数）",
       "compute_bound_tokens_s": "",
-      "bandwidth_bound_tokens_s": 64.677,
-      "roofline_ceiling_tokens_s": 64.677,
+      "bandwidth_bound_tokens_s": 37.292,
+      "roofline_ceiling_tokens_s": 37.292,
       "limiting_bound": "带宽边界（算力峰值缺口）",
       "observed_tokens_s": 36.247,
       "achieved_flops": 124983127681.70668,
       "achieved_effective_flops_tflops": 0.125,
       "achieved_bandwidth_gbps": 46.628,
-      "percent_of_ceiling": 56.04,
+      "percent_of_ceiling": 97.2,
       "peak_status_note": "CPU 算力峰值缺口；仅带宽边界，非完整 Roofline 上界"
     },
     {
@@ -127,9 +131,11 @@
       "flops_per_token": 3499622400.0,
       "bytes_per_token": 20091024.375,
       "peak_flops_tflops_nominal": 14.56,
-      "peak_bandwidth_gbps_nominal": 256.0,
+      "peak_bandwidth_gbps_nominal": "",
+      "bandwidth_gbps_input": 241.454,
+      "bandwidth_status": "实测读带宽（中位数）",
       "compute_bound_tokens_s": 4160.449,
-      "bandwidth_bound_tokens_s": 12742.008,
+      "bandwidth_bound_tokens_s": 12018.003,
       "roofline_ceiling_tokens_s": 4160.449,
       "limiting_bound": "算力上界（Roofline）",
       "observed_tokens_s": 665.444,
@@ -151,17 +157,19 @@
       "flops_per_token": 3448127488.0,
       "bytes_per_token": 1286402144.0,
       "peak_flops_tflops_nominal": 14.56,
-      "peak_bandwidth_gbps_nominal": 256.0,
+      "peak_bandwidth_gbps_nominal": "",
+      "bandwidth_gbps_input": 241.454,
+      "bandwidth_status": "实测读带宽（中位数）",
       "compute_bound_tokens_s": 4222.582,
-      "bandwidth_bound_tokens_s": 199.005,
-      "roofline_ceiling_tokens_s": 199.005,
+      "bandwidth_bound_tokens_s": 187.697,
+      "roofline_ceiling_tokens_s": 187.697,
       "limiting_bound": "带宽上界（Roofline）",
       "observed_tokens_s": 55.385,
       "achieved_flops": 190973391547.05066,
       "achieved_effective_flops_tflops": 0.191,
       "achieved_bandwidth_gbps": 71.247,
-      "percent_of_ceiling": 27.83,
-      "peak_status_note": "模型输入带宽，非实测"
+      "percent_of_ceiling": 29.51,
+      "peak_status_note": "实测读带宽（中位数）"
     },
     {
       "backend": "cuda",
@@ -175,9 +183,11 @@
       "flops_per_token": 3499622400.0,
       "bytes_per_token": 20091024.375,
       "peak_flops_tflops_nominal": 14.56,
-      "peak_bandwidth_gbps_nominal": 256.0,
+      "peak_bandwidth_gbps_nominal": "",
+      "bandwidth_gbps_input": 241.454,
+      "bandwidth_status": "实测读带宽（中位数）",
       "compute_bound_tokens_s": 4160.449,
-      "bandwidth_bound_tokens_s": 12742.008,
+      "bandwidth_bound_tokens_s": 12018.003,
       "roofline_ceiling_tokens_s": 4160.449,
       "limiting_bound": "算力上界（Roofline）",
       "observed_tokens_s": 2532.714,
@@ -199,17 +209,19 @@
       "flops_per_token": 3448127488.0,
       "bytes_per_token": 1286402144.0,
       "peak_flops_tflops_nominal": 14.56,
-      "peak_bandwidth_gbps_nominal": 256.0,
+      "peak_bandwidth_gbps_nominal": "",
+      "bandwidth_gbps_input": 241.454,
+      "bandwidth_status": "实测读带宽（中位数）",
       "compute_bound_tokens_s": 4222.582,
-      "bandwidth_bound_tokens_s": 199.005,
-      "roofline_ceiling_tokens_s": 199.005,
+      "bandwidth_bound_tokens_s": 187.697,
+      "roofline_ceiling_tokens_s": 187.697,
       "limiting_bound": "带宽上界（Roofline）",
       "observed_tokens_s": 61.103,
       "achieved_flops": 210690933899.264,
       "achieved_effective_flops_tflops": 0.2107,
       "achieved_bandwidth_gbps": 78.603,
-      "percent_of_ceiling": 30.7,
-      "peak_status_note": "模型输入带宽，非实测"
+      "percent_of_ceiling": 32.55,
+      "peak_status_note": "实测读带宽（中位数）"
     }
   ]
 }

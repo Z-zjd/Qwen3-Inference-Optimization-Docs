@@ -1,9 +1,9 @@
-﻿scope,device,pattern,working_set_mib,bytes_moved,bytes_moved_basis,repeats,warmup,measured_median_s,measured_bandwidth_gbps,status,method_or_command,environment,notes
-CPU 主存,实验机 Ryzen 7 7745HX,copy,256,536870912,读 N + 写 N = 2N,5,1,,,待实验机复测（脚本已交付）,python -m optimizer.bandwidth --working-set-mib 256 --repeats 5 --warmup 1,待填：OS/Python/内存频率与通道/是否插电/后台负载,"双缓冲共 512 MiB，大于 32 MiB L3；83.2 GB/s 仅为 DDR5-5200 双通道假设，不是实测"
-CPU 主存,实验机 Ryzen 7 7745HX,write,256,268435456,写 N,5,1,,,待实验机复测（脚本已交付）,python -m optimizer.bandwidth --working-set-mib 256 --repeats 5 --warmup 1,待填：OS/Python/内存频率与通道/是否插电/后台负载,字节计数为写入量
-CPU 主存,实验机 Ryzen 7 7745HX,read,256,536870912,两块缓冲区各读 N = 2N,5,1,,,待实验机复测（脚本已交付）,python -m optimizer.bandwidth --working-set-mib 256 --repeats 5 --warmup 1,待填：OS/Python/内存频率与通道/是否插电/后台负载,memcmp 比较两块相等缓冲区，强制完整读取
-GPU 显存,RTX 4060 Laptop,hbm_read,256,268435456,读内核遍历 N,5,2,,,待组长在 RTX 4060 实机复测,nvcc -O3 -arch=sm_89 course-qwen/optimizer/gpu_bandwidth.cu -o gpu_bandwidth.exe && gpu_bandwidth.exe --working-set-mb 256 --repeats 5,待填：GPU/驱动/CUDA runtime/电源模式/后台负载,"256 MiB 大于 32 MiB L2；256 GB/s 为标称值，不是实测"
-GPU 显存,RTX 4060 Laptop,hbm_copy,256,536870912,读 N + 写 N = 2N,5,2,,,待组长在 RTX 4060 实机复测,nvcc -O3 -arch=sm_89 course-qwen/optimizer/gpu_bandwidth.cu -o gpu_bandwidth.exe && gpu_bandwidth.exe --working-set-mb 256 --repeats 5,待填：GPU/驱动/CUDA runtime/电源模式/后台负载,字节计数为读+写
-GPU 显存,RTX 4060 Laptop,hbm_write,256,268435456,写内核遍历 N,5,2,,,待组长在 RTX 4060 实机复测,nvcc -O3 -arch=sm_89 course-qwen/optimizer/gpu_bandwidth.cu -o gpu_bandwidth.exe && gpu_bandwidth.exe --working-set-mb 256 --repeats 5,待填：GPU/驱动/CUDA runtime/电源模式/后台负载,字节计数为写入量
-PCIe,RTX 4060 Laptop,pcie_h2d_pinned,64,67108864,主机到设备传输 N,10,2,,,待组长在 RTX 4060 实机复测,gpu_bandwidth.exe --pcie-mb 64 --pcie-repeats 10,待填：GPU/驱动/CUDA runtime/PCIe 链路状态,页锁定主机内存；不代表 PCIe 协议理论峰值
-PCIe,RTX 4060 Laptop,pcie_d2h_pinned,64,67108864,设备到主机传输 N,10,2,,,待组长在 RTX 4060 实机复测,gpu_bandwidth.exe --pcie-mb 64 --pcie-repeats 10,待填：GPU/驱动/CUDA runtime/PCIe 链路状态,页锁定主机内存；不代表 PCIe 协议理论峰值
+scope,device,pattern,working_set_mib,bytes_moved,bytes_moved_basis,repeats,warmup,measured_median_s,measured_bandwidth_gbps,status,method_or_command,environment,notes
+CPU 主存,cpu_main_memory,copy,256,536870912,2N,31,10,0.0123534,43.459,实测,ctypes msvcrt: memcpy/memset/memcmp,Windows-11-10.0.26200-SP0,bandwidth_raw.json / 2026-12-21T22:26:10.583862+08:00
+CPU 主存,cpu_main_memory,write,256,268435456,N,31,10,0.0056546,47.472,实测,ctypes msvcrt: memcpy/memset/memcmp,Windows-11-10.0.26200-SP0,bandwidth_raw.json / 2026-12-21T22:26:10.583862+08:00
+CPU 主存,cpu_main_memory,read,256,536870912,2N,31,10,0.0111914,47.972,实测,ctypes msvcrt: memcpy/memset/memcmp,Windows-11-10.0.26200-SP0,bandwidth_raw.json / 2026-12-21T22:26:10.583862+08:00
+GPU 显存,NVIDIA GeForce RTX 4060 Laptop GPU,vram_read,256,268435456,N,31,10,0.001111744,241.454,实测,PTX 7.0 / CUDA events,Windows-11-10.0.26200-SP0,bandwidth_raw.json / 2026-12-21T22:26:10.583862+08:00
+GPU 显存,NVIDIA GeForce RTX 4060 Laptop GPU,vram_copy,256,536870912,2N,31,10,0.002473856,217.018,实测,PTX 7.0 / CUDA events,Windows-11-10.0.26200-SP0,bandwidth_raw.json / 2026-12-21T22:26:10.583862+08:00
+GPU 显存,NVIDIA GeForce RTX 4060 Laptop GPU,vram_write,256,268435456,N,31,10,0.001297088,206.952,实测,PTX 7.0 / CUDA events,Windows-11-10.0.26200-SP0,bandwidth_raw.json / 2026-12-21T22:26:10.583862+08:00
+PCIe,NVIDIA GeForce RTX 4060 Laptop GPU,pcie_h2d_pinned,64,67108864,N,31,10,0.005022976,13.36,实测,PTX 7.0 / CUDA events,Windows-11-10.0.26200-SP0,bandwidth_raw.json / 2026-12-21T22:26:10.583862+08:00
+PCIe,NVIDIA GeForce RTX 4060 Laptop GPU,pcie_d2h_pinned,64,67108864,N,31,10,0.00509008,13.184,实测,PTX 7.0 / CUDA events,Windows-11-10.0.26200-SP0,bandwidth_raw.json / 2026-12-21T22:26:10.583862+08:00

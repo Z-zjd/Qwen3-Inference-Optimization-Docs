@@ -22,12 +22,12 @@
 |`analysis/optimizer/quality/manual_review.csv`|9 条待复核样本，人工复核结论/复核人留空，状态“未复核”|
 |`analysis/optimizer/quality/summary.md`|分组统计、0.6B 连续输出 3 分析、未复核项单列|
 |`analysis/optimizer/roofline/model_inputs.csv`|模型结构、权重字节、token 数与 KV/激活假设|
-|`analysis/optimizer/roofline/peak_inputs.csv`|标称峰值、假设带宽、状态与缺口|
+|`analysis/optimizer/roofline/peak_inputs.csv`|标称算力、实测读带宽、状态与缺口|
 |`analysis/optimizer/roofline/phase_model.csv`|pp256 / tg64 运算量、访存量与算术强度|
 |`analysis/optimizer/roofline/roofline_results.csv`|6 行后端×阶段观测、上界与占比|
 |`analysis/optimizer/roofline/roofline_gpu.svg`|GPU Roofline（标称峰值，观测点）|
 |`analysis/optimizer/roofline/bandwidth_boundary.svg`|各阶段观测吞吐与上界/带宽边界|
-|`analysis/optimizer/roofline/bandwidth_measurements.csv`|CPU 主存、GPU 显存、PCIe 实测栏模板，状态均为待组长复测|
+|`analysis/optimizer/roofline/bandwidth_measurements.csv`|八项实测中位数，逐次计时见同目录 `bandwidth_raw.json`|
 |`analysis/optimizer/roofline/summary.md`|Roofline 方法、结果、局限与复算命令|
 
 ## 关键提交
@@ -68,7 +68,7 @@ $py = ".\.venv\Scripts\python.exe"
 # 重算资料仓库产物（把 <OUT> 换成 analysis/optimizer/...）
 & $py -m optimizer.crossval --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/validation" --code-commit eb8bae93c
 & $py -m optimizer.quality  --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/quality"    --code-commit eb8bae93c
-& $py -m optimizer.roofline --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/roofline"  --code-commit eb8bae93c
+& $py -m optimizer.roofline --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/roofline"  --measurements "$env:QWEN_DATA_ROOT/../analysis/optimizer/roofline/bandwidth_raw.json" --code-commit d6d1690b1
 ```
 
 ## 内部 PR 与远端
@@ -85,6 +85,6 @@ $py = ".\.venv\Scripts\python.exe"
 * 共享接口 v1 与命令预览可在 Python 进程内直接调用，无 FastAPI/网络/GPU/SQLite 依赖；未执行任何 `llama-bench` 命令，只生成参数列表。
 * 组长在 Python 3.12.4 上重跑 52 项测试，全部通过。组员交接时的验证记录如下。
 * 已在本地以 Python 3.12.10（另用 3.13.14 复核）运行 50 项单元测试全部通过（含 `QWEN_DATA_ROOT` 真实数据集成测试）；组长仍应在实验机运行 `cuda124/llama-bench.exe` 核对 1400/1536 MiB 推荐配置的真实启动与卸载。
-* 带宽实测（CPU 主存、GPU 显存、PCIe）尚未在 RTX 4060 实验机执行，`bandwidth_measurements.csv` 实测栏为空并标注“待组长复测”；Roofline 目前使用标称/假设峰值，不能写成实测瓶颈结论。
+* 组长已完成同机八项带宽测量与实测读带宽建模，53 项测试通过。采集与复算见 [03_roofline.md](03_roofline.md)。GPU 算力仍用标称值。
 * 质量复评的 9 条待复核项尚未人工核验；`manual_review.csv` 未填写复核人，不把 AI 初评冒充人工结论。
 * AI 使用说明：AI 辅助编写数据校验、寻优、质量规则、带宽测量与 Roofline 脚本及文档草稿；组员首次提交前已执行 50 项单元测试、真实数据复算、输出抽查与 `git diff` 检查。组员一需在提交验收前自行复核上述结果并确认；未代签其他组员，未修改既有作者，未强推主分支，未替组长提交上游 PR。

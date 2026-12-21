@@ -22,71 +22,58 @@
 
 合计：pp256 约 `5.143 GB`，算术强度 `I = FLOPs/Bytes = 174.19 FLOP/B`；tg64 约 `82.330 GB`，`I = 2.68 FLOP/B`。
 
-## 3. 峰值口径与性能上界
+## 3. 同机带宽测量
 
-性能上界 `P = min(P_peak, B×I)`；换成 token/s 上界即 `min(P_peak / FLOPs_per_token, B / bytes_per_token)`。
+2026-12-21 22:26（UTC+8），Windows 11 26200，Python 3.12.4，AMD Ryzen 7 7745HX，2 × 8 GiB，系统报告内存配置速率 4800 MT/s，未单独验证通道模式。RTX 4060 Laptop，驱动 531.61。插电，Windows 平衡方案。测试前后均显示 PCIe Gen4 ×8，GPU 温度 47 → 48 °C，状态 P8 → P0，开始前 GPU 利用率 2%。未隔离后台进程，快照不代表全程负载。
 
-|设备|用途|算力峰值|带宽|拐点|状态|
-|---|---|---|---:|---:|---|
-|RTX 4060 Laptop|CUDA / Vulkan|14.56 TFLOP/s（FP32）|256 GB/s|56.9 FLOP/B|**标称值，非实测**；带宽待组长复测|
-|Ryzen 7 7745HX|CPU|**缺口**（未取得可核验峰值）|83.2 GB/s（假设）|—|CPU 算力峰值待确认；带宽为 DDR5-5200 双通道假设，非实测|
+每项预热 10 次、独立计时 31 次。表中 GB/s 按单次逻辑字节数除以中位秒数再除以 10⁹ 计算。范围列为当次采样的最小值与最大值。详见[原始 248 条计时](../../analysis/optimizer/roofline/bandwidth_raw.json)与[测量表](../../analysis/optimizer/roofline/bandwidth_measurements.csv)。
 
-GPU FP32 峰值按 NVIDIA 规格 3072 CUDA cores × 2 FLOP/cycle × 2.37 GHz 标称上限计算；与本文 2×MAC 的 FLOP 口径一致。Q4_K_M 实际内核可能走整数/张量指令，因此该 FP32 算力上界不等同于内核可达峰值。CPU 在缺少可靠峰值时不编造算力上界，只给出带宽边界并明确标注缺口。
+|操作|计入流量 MiB|中位耗时 ms|带宽 GB/s|范围 GB/s|
+|---|---:|---:|---:|---:|
+|CPU 复制|512|12.353400|43.459|41.409–47.690|
+|CPU 写|256|5.654600|47.472|43.462–47.977|
+|CPU 读|512|11.191400|47.972|44.887–50.449|
+|显存读|256|1.111744|241.454|234.896–245.453|
+|显存复制|512|2.473856|217.018|206.983–223.482|
+|显存写|256|1.297088|206.952|192.474–207.557|
+|PCIe 主机 → GPU|64|5.022976|13.360|13.300–13.366|
+|PCIe GPU → 主机|64|5.090080|13.184|13.091–13.185|
 
-## 4. 结果与解释
+- CPU 在单个调用线程上使用 msvcrt。每块缓冲区 256 MiB，memcmp 完整比较两块相等缓冲区，memcpy 计读写总量，memset 计写入量。结果反映这些操作的有效速率。
+- 无需 nvcc。NVIDIA 驱动即时编译 PTX 7.0，CUDA 事件计时。512 个线程块，每块 256 线程，每线程遍历 128 个 16 字节向量。读内核额外写 512 KiB 校验和，耗时包含该操作，分子仅计读取。计时外检查校验和、复制内容和写入模式。
+- PCIe 每方向使用 64 MiB 页锁定主机缓冲区，逐次同步，往返内容校验通过。单向传输分开测量，不相加。按 H2D 中位速率估计，一次传输整个 1.282 GB 模型约需 96 ms，未计加载、分配或初始化。权重常驻显存时无需逐词重传整个模型，因此不把 PCIe 速率代入显存带宽项。
 
-|后端|阶段|I (FLOP/B)|上界 (token/s)|受限类型（按标称）|观测 (token/s)|有效 TFLOP/s（估算）|有效 GB/s|占上界|
-|---|---|---:|---:|---|---:|---:|---:|---:|
-|CPU|pp256|174.19|4141.2|仅带宽边界（算力缺口）|322.75|1.129|6.5|7.8%|
-|CPU|tg64|2.68|64.7|仅带宽边界（算力缺口）|36.25|0.125|46.6|56.0%|
-|Vulkan|pp256|174.19|4160.4|算力上界（Roofline）|665.44|2.329|13.4|16.0%|
-|Vulkan|tg64|2.68|199.0|带宽上界（Roofline）|55.38|0.191|71.2|27.8%|
-|CUDA|pp256|174.19|4160.4|算力上界（Roofline）|2532.71|8.864|50.9|60.9%|
-|CUDA|tg64|2.68|199.0|带宽上界（Roofline）|61.10|0.211|78.6|30.7%|
+## 4. 使用实测带宽重算 Roofline
 
-![RTX 4060 Laptop Roofline（标称峰值，观测点）](../../analysis/optimizer/roofline/roofline_gpu.svg)
+采用读取中位数作为权重流式读取的参考。算力与带宽边界分别为峰值 FLOP/s 除以每 token 运算量、读取字节速率除以每 token 访存量。GPU 取两者较小值。GPU FP32 标称峰值沿用 14.56 TFLOP/s，未测量量化内核算力峰值。CPU 无可核验算力峰值，只报告带宽参考线。观测列沿用实验三三轮均值。
 
-![各阶段观测吞吐与上界/带宽边界](../../analysis/optimizer/roofline/bandwidth_boundary.svg)
+|后端|阶段|观测 token/s|模型边界 token/s|观测占比|
+|---|---|---:|---:|---:|
+|CPU|pp256|322.747|2387.733|13.52%|
+|CPU|tg64|36.247|37.292|97.20%|
+|VULKAN|pp256|665.444|4160.449|15.99%|
+|VULKAN|tg64|55.385|187.697|29.51%|
+|CUDA|pp256|2532.714|4160.449|60.88%|
+|CUDA|tg64|61.103|187.697|32.55%|
 
-* **pp256**：算术强度约 174 FLOP/B，高于 GPU 标称拐点约 56.9 FLOP/B，按标称峰值落在算力受限侧；CUDA 观测 2532.7 token/s，约为 FP32 标称算力上界的 60.9%。批量输入复用了权重读取，故其有效算术强度远高于 tg64。
-* **tg64**：算术强度约 2.68 FLOP/B，远低于拐点，按标称带宽落在带宽受限侧；CUDA 观测 61.1 token/s，仅相当于 256 GB/s 标称带宽上界 199.0 token/s 的 30.7%，有效带宽约 78.6 GB/s。与上界的差距可能来自 Q4_K_M 解量化、内核效率、逐 token 启动/同步、KV 访问及实际可达带宽低于标称等，**没有硬件计数器前不能把其中任何一项写成已确认瓶颈**。
-* **CPU**：只有带宽边界可画；pp256 观测仅为带宽边界的 7.8%，很可能是算力/并行效率限制，但峰值缺口未补齐前不能量化；tg64 观测为带宽边界的 56.0%，使用 83.2 GB/s 假设值，必须等实测替换。
-* 表中的“有效 TFLOP/s”由 `tokens/s × 估算 FLOPs/token` 得到；token/s 本身不是 FLOP/s，不能直接比较。
+![GPU Roofline](../../analysis/optimizer/roofline/roofline_gpu.svg)
 
-## 5. 带宽测量程序与待复测项
+![吞吐与模型边界](../../analysis/optimizer/roofline/bandwidth_boundary.svg)
 
-### CPU 主存（已交付，可直接运行）
+GPU 拐点从标称输入下的 56.88 移至 60.30 FLOP/B。pp256 的 174.19 高于拐点，模型仍取算力边界。tg64 的 2.68 低于拐点，模型取带宽边界。使用实测读取带宽后，CUDA tg64 的观测占比从 30.70% 调整到 32.55%。改变的是参照值，推理吞吐仍为 61.103 token/s。
+
+CPU tg64 的 97.20% 以单线程 memcmp 为参照，而实验三使用 8 线程。该比值不能证明内存控制器已经饱和。同理，CUDA 生成阶段的差距还可能受解量化、同步、缓存复用与算子调度影响。没有硬件计数器证据，不能仅凭模型确定实际瓶颈。CUDA 和 Vulkan 共用同一块显卡的微基准读带宽。
+
+## 5. 复现
+
+在两个仓库的共同父目录运行。采集版本为 `eea64b3`，建模版本为 `d6d1690b1`。脚本和报告由 AI 辅助完成，已复核八项中位数与六个阶段边界。复算使用归档计时，新采样另存。
 
 ```powershell
-python -m optimizer.bandwidth --working-set-mib 256 --repeats 5 --warmup 1
+$env:PYTHONPATH = (Resolve-Path "llama.cpp/course-qwen").Path
+$docs = "Qwen3-Inference-Optimization-Docs"
+$py = ".venv/Scripts/python.exe"
+& $py -m optimizer.roofline --data-root "$docs/data" --measurements "$docs/analysis/optimizer/roofline/bandwidth_raw.json" --out roofline_replay --code-commit d6d1690b1
+# 重新采样需使用新文件名
+& $py -m optimizer.measure_machine bandwidth_new.json
+& $py -m optimizer.roofline --data-root "$docs/data" --measurements bandwidth_new.json --out roofline_new --code-commit (git -C llama.cpp rev-parse --short=9 HEAD)
 ```
-
-程序用标准库 + `ctypes` 调用 C 运行库 `memcpy`（copy，2N 字节）、`memset`（write，N 字节）、`memcmp`（read，两块缓冲区 2N 字节）；每块 256 MiB、双缓冲共 512 MiB，大于常见 32 MiB L3；先预热再多轮重复；输出 JSON 含每轮耗时、中位/最小/最大、GB/s 与 GiB/s、字节计数、单位与环境。开发机仅用于验证程序可运行，**不把开发机数值当作实验机正式数据**。
-
-### GPU 显存与 PCIe（待组长在 RTX 4060 复测）
-
-源程序：`course-qwen/optimizer/gpu_bandwidth.cu`。在包含 `llama.cpp` 的父目录：
-
-```powershell
-nvcc -O3 -arch=sm_89 course-qwen/optimizer/gpu_bandwidth.cu -o gpu_bandwidth.exe
-.\gpu_bandwidth.exe --working-set-mb 256 --repeats 5 --pcie-mb 64 --pcie-repeats 10
-```
-
-* 显存：`hbm_read`（读 N）、`hbm_copy`（2N）、`hbm_write`（写 N），256 MiB 工作集大于 32 MiB L2，预热后重复，CUDA event 计时；
-* PCIe：页锁定主机内存的 H2D 与 D2H（各计 64 MiB），另重复一次 H2D 以降低热状态偏差；页锁定传输率不等于 PCIe 协议理论峰值；
-* 输出 JSON 含 GPU 名称、计算能力、显存大小、驱动/CUDA 版本、字节计数、中位/最小/最大耗时与 GB/s。
-
-[`analysis/optimizer/roofline/bandwidth_measurements.csv`](../../analysis/optimizer/roofline/bandwidth_measurements.csv) 列出 CPU 主存 copy/write/read、GPU 显存 read/copy/write、PCIe H2D/D2H 共 8 行模板，`measured_*` 实测栏留空、状态为“待组长复测”，并保留字节计数、预热/重复次数、运行命令与环境待填字段。没有 CUDA 工具链时也可使用 CUDA Samples `bandwidthTest.exe`，同样记录字节计数与环境，并注明工具版本。
-
-## 6. 局限与复算
-
-* 峰值与带宽目前均为标称/假设值，不是实测值；带宽实测回传后可用 `--gpu-bw-gbps`、`--cpu-bw-gbps`、`--cpu-flops-tflops` 等参数重算并替换图表与表格。
-* 模型按 2×MAC 计线性 FLOPs，未计解量化/激活函数/采样开销；注意力按完整 `S²` 上界未折半；KV 读取为朴素上界，可能高估 DRAM 流量；激活仅粗略计层间隐状态。
-* 仅覆盖实验三 Qwen3-1.7B Q4_K_M、pp256/tg64、8 线程；不适用于其他规模、上下文长度或批处理参数。
-* 没有内核级计数器/带宽实测，无法把差距归因为单一瓶颈；文中“算力受限/带宽受限”仅是按标称 Roofline 的区域分类，不是已确认瓶颈。
-* 复算命令：`python -m optimizer.roofline --data-root <DATA_ROOT> --out <OUT_DIR> --code-commit <SHORT_SHA>`；完整机器可读假设与结果见 `roofline_model.json` 与 `summary.md`。
-* AI 辅助编写带宽程序和建模脚本；核验方式为 50 项单元测试中的阶段模型精确数值、SVG XML 解析、CPU 带宽契约测试，以及真实实验三 CSV 复算；所有待实测项明确标注，组员一需复核确认。
-
-## 合并后复测
-
-使用 200 GB/s 的 GPU 带宽、10 TFLOP/s 的 GPU 算力、60 GB/s 的 CPU 带宽和 1 TFLOP/s 的 CPU 算力进行参数传递测试，GPU 拐点为 50 FLOP/B。测试值仅用于校验图表和参数表。归档结果仍使用默认理论值，实测数据需另行采集。
