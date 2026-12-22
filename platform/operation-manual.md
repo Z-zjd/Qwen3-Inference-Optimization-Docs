@@ -139,11 +139,17 @@ $env:QWEN_DATA_ROOT = (Resolve-Path "$docs/data").Path
 6. **无 GPU 状态**：在无 NVIDIA 驱动/无 `nvidia-smi` 的机器打开“本机监控”，显示“GPU 监控不可用：…”，归档页面仍可正常使用；自动化测试已用模拟异常覆盖超时、非零退出、空输出等情况。
 7. **缺失接口状态**：将在不含 `optimizer/` 的临时副本中启动平台（不改原仓库），推荐页显示“真实接口不可用”，默认不展示共享样例，显式切换到模拟预览后才显示样例并禁用启动；对应页面测试见 `test_recommend_unavailable_requires_explicit_simulation_choice`。
 8. **无模型执行页**：进入“执行任务（受控测速）”，确认参数预览完整、预检显示缺少可执行文件/模型文件、启动按钮禁用、未启动任何任务；点击“带此配置前往受控测速”后也同样只预览不启动。
-9. **自动化测试**：运行第 6 节命令，确认全部通过（65 项）。
+9. **自动化测试** 按第 6 节命令运行。
 
-## 5. 组长同机 RTX 4060 验证（待执行）
+### 新增页面与操作
 
-以下项目前**尚未在本机实测**，需组长在统一的 Ryzen 7 7745HX / RTX 4060 Laptop 8 GB / Windows 11 环境完成并回填验收记录：
+从首页或侧栏打开 Roofline，查看八项带宽、GPU 算力与带宽边界、三后端吞吐。点击 pp256 / tg64 切换阶段。若分析缺失，恢复与 data 同级的 analysis/optimizer/roofline 文件夹。切换数据目录后需重新获取推荐。
+
+测速启动后页面每两秒检查进程。完成后检查两张三轮柱状图，虚线为 llama-bench 输出的平均速度。旧版任务可能只保留日志。若进程正常退出但结果缺少某一阶段、轮次不符或吞吐无效，页面会提示结果校验失败。
+
+## 5. 组长同机 RTX 4060 复测步骤
+
+CPU 与 CUDA 启动、结果解析及推荐联调已在组长电脑验证。详见[集成验收](../report/dashboard/04_integration.md)。以下为复测流程。
 
 1. **准备运行包与权重**：按课程 README 将 `runtime/llama-bench.exe`（CPU 测速使用）与 `cuda124/llama-bench.exe`（CUDA 12.4 版本）放到与核心仓库 `llama.cpp` 同级的对应目录；将模型文件放到 `gguf17/Q4_K_M.gguf` 与 `Qwen3-0.6B-Q8_0.gguf`（或设置 `QWEN_WORKSPACE_ROOT` 指向准备好的父目录），核对哈希。
 2. **启动平台**并进入执行页：
@@ -151,8 +157,8 @@ $env:QWEN_DATA_ROOT = (Resolve-Path "$docs/data").Path
      `<workspace>\runtime\llama-bench.exe -m gguf17/Q4_K_M.gguf -dev none -ngl 0 -t 8 -p 256 -n 64 -r 3 -o json`。
    - CUDA 参数：选择“CUDA 单次测速（llama-bench）”、8 线程、默认 ngl=24（或 29）；预期预览命令包含
      `<workspace>\cuda124\llama-bench.exe -m gguf17/Q4_K_M.gguf -dev CUDA0 -ngl 24 -t 8 -p 256 -n 64 -r 3 -o json`。
-3. 预检通过后点击“启动测速”，确认仅创建一个 `<cache>/runs/job-…/` 目录，`run.log` 为 llama-bench JSON 输出，`job.json` 记录 owner/spec/command/status/pid；完成后状态为“已完成”、退出码 0。运行中在新标签页或新会话打开执行页，确认同一任务显示为运行中、启动按钮禁用或有重复启动阻止提示、可取消本人任务；取消后状态变为“已取消”。重启平台后再次进入执行页，确认历史任务仍从缓存恢复显示。
-4. 请记录：实际命令、开始/结束时间、退出码、`run.log` 中 JSON 结果（pp256、tg64、显存）与是否与离线归档趋势一致；不要将日志或运行结果提交到资料仓库，也不要修改原始归档。若失败，请保留错误信息与返回码并记入验收记录的“同机验证结果”栏。
+3. 预检通过后点击“启动测速”，确认仅创建一个 `<cache>/runs/job-…/` 目录，`run.log` 保存诊断，`result.json` 为 llama-bench JSON 输出，`job.json` 记录 owner/spec/command/status/pid；完成后状态为“已完成”、退出码 0。运行中在新标签页或新会话打开执行页，确认同一任务显示为运行中、启动按钮禁用或有重复启动阻止提示、可取消本人任务；取消后状态变为“已取消”。重启平台后再次进入执行页，确认历史任务仍从缓存恢复显示。
+4. 请记录：实际命令、开始/结束时间、退出码、`result.json` 中 JSON 结果（pp256、tg64）与是否与离线归档趋势一致；不要将日志或运行结果提交到资料仓库，也不要修改原始归档。若失败，请保留错误信息与返回码并记入验收记录的“同机验证结果”栏。
 
 ## 6. 测试与维护
 
@@ -161,7 +167,7 @@ $env:QWEN_DATA_ROOT = (Resolve-Path "$docs/data").Path
 & $py -m unittest discover -s "$code/course-qwen/dashboard/tests" -v
 ```
 
-- 预期：65 项测试全部通过（约 8–10 s）。测试覆盖六组验收数值、缺失/损坏数据、SQLite 索引幂等与更新替换、CSV 导出、共享接口契约与错误路径、监控降级、受控测速（测试替身进程、跨会话/跨进程锁、并发启动、历史恢复、孤儿任务回收与启动失败清理）以及 12 个页面的 AppTest 渲染与关键交互。
+- 共 71 项，默认跳过一项硬件联测。显式设置 QWEN_RUN_BENCH=1 可执行真实 CPU 和 CUDA 测速。
 - 清除本地缓存：关闭平台后删除 `QWEN_DASHBOARD_CACHE_DIR`（默认用户本地缓存目录下的 `qwen3-dashboard`）即可，会同时清除索引库、任务历史、任务输出、`.state.lock` 与随机 `runner_owner` 标识，不会影响原始归档；平台不会修改原始归档文件。
 - 本手册中所有命令均为相对路径/环境变量，不包含任何本机私人路径、账号或密钥。
 
