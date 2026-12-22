@@ -6,6 +6,8 @@
 
 [输入与许可核验](sources/inventory.md) · [项目决策与协作记录](meetings/decisions.md)
 
+[六章项目报告（公开版）](report/project-report.md) · [干净副本与实机验收](report/reproduction.md)
+
 ## 快速核验
 
 [双仓库安装与命令](https://github.com/Z-zjd/llama.cpp/tree/master/course-qwen) · [平台操作手册](platform/operation-manual.md) · [集成验收](report/dashboard/04_integration.md) · [优化分析](report/optimizer/README.md)
