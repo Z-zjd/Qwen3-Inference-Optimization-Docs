@@ -7,7 +7,7 @@
 |文件|内容|
 |---|---|
 |[01_optimization.md](01_optimization.md)|共享接口 v1、预算过滤与三种目标、候选/排除原因、命令预览、实验二 CPU 分阶段建议、跨轮独立验证与 1280 MiB 超限案例|
-|[02_quality.md](02_quality.md)|实验一/实验六数字问答复评规则、两组统计、0.6B 连续输出 3 分析、9 条待复核清单与限制|
+|[02_quality.md](02_quality.md)|实验一/实验六数字问答复评规则、两组统计、0.6B 连续输出 3 分析、9 条人工复核结论与限制|
 |[03_roofline.md](03_roofline.md)|实验三 Qwen3-1.7B Q4_K_M 的 Roofline 运算量/访存量假设、峰值口径、观测与上界对比、带宽测量程序与局限|
 
 ## 分析数据与图表索引
@@ -18,9 +18,9 @@
 |`analysis/optimizer/validation/cross_round_validation.csv`|45 行跨轮验证（3 目标 × 15 预算），含固定 0 层对照、选参耗时、超预算、差距、代码提交号 `eb8bae93c`|
 |`analysis/optimizer/validation/failure_cases.csv`|22 条失败/偏离案例（含 6 条预算超限记录，保留 1280 MiB 案例）|
 |`analysis/optimizer/validation/summary.md`|跨轮验证可读汇总与复算命令|
-|`analysis/optimizer/quality/quality_review.json` / `.csv`|176 条保留原字段并追加复评字段的结果，代码提交 `eb8bae93c`|
-|`analysis/optimizer/quality/manual_review.csv`|9 条待复核样本，人工复核结论/复核人留空，状态“未复核”|
-|`analysis/optimizer/quality/summary.md`|分组统计、0.6B 连续输出 3 分析、未复核项单列|
+|`analysis/optimizer/quality/quality_review.json` / `.csv`|176 条保留原字段并追加复评字段的结果，代码提交 `3eb761dfa`|
+| `analysis/optimizer/quality/manual_review.csv` | 组长已确认 9 条全部不通过 |
+| `analysis/optimizer/quality/summary.md` | 自动初评分组统计与人工复核后汇总 |
 |`analysis/optimizer/roofline/model_inputs.csv`|模型结构、权重字节、token 数与 KV/激活假设|
 |`analysis/optimizer/roofline/peak_inputs.csv`|标称算力、实测读带宽、状态与缺口|
 |`analysis/optimizer/roofline/phase_model.csv`|pp256 / tg64 运算量、访存量与算术强度|
@@ -67,7 +67,7 @@ $py = ".\.venv\Scripts\python.exe"
 
 # 重算资料仓库产物（把 <OUT> 换成 analysis/optimizer/...）
 & $py -m optimizer.crossval --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/validation" --code-commit eb8bae93c
-& $py -m optimizer.quality  --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/quality"    --code-commit eb8bae93c
+& $py -m optimizer.quality  --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/quality"    --code-commit 3eb761dfa
 & $py -m optimizer.roofline --data-root "$env:QWEN_DATA_ROOT" --out "$env:QWEN_DATA_ROOT/../analysis/optimizer/roofline"  --measurements "$env:QWEN_DATA_ROOT/../analysis/optimizer/roofline/bandwidth_raw.json" --code-commit d6d1690b1
 ```
 
@@ -86,5 +86,5 @@ $py = ".\.venv\Scripts\python.exe"
 * 组长在 Python 3.12.4 上重跑 52 项测试，全部通过。组员交接时的验证记录如下。
 * 已在本地以 Python 3.12.10（另用 3.13.14 复核）运行 50 项单元测试全部通过（含 `QWEN_DATA_ROOT` 真实数据集成测试）；组长仍应在实验机运行 `cuda124/llama-bench.exe` 核对 1400/1536 MiB 推荐配置的真实启动与卸载。
 * 组长已完成同机八项带宽测量与实测读带宽建模，53 项测试通过。采集与复算见 [03_roofline.md](03_roofline.md)。GPU 算力仍用标称值。
-* 质量复评的 9 条待复核项尚未人工核验；`manual_review.csv` 未填写复核人，不把 AI 初评冒充人工结论。
+* 组长已确认 9 条全部不通过，最终通过 72/176（40.91%）。复算时保留同目录的人工复核表。
 * AI 使用说明：AI 辅助编写数据校验、寻优、质量规则、带宽测量与 Roofline 脚本及文档草稿；组员首次提交前已执行 50 项单元测试、真实数据复算、输出抽查与 `git diff` 检查。组员一需在提交验收前自行复核上述结果并确认；未代签其他组员，未修改既有作者，未强推主分支，未替组长提交上游 PR。
