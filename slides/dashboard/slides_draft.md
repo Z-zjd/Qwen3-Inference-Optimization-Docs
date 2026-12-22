@@ -191,7 +191,7 @@
 - 待组长同机验证：在具备 `runtime/llama-bench.exe`、`cuda124/llama-bench.exe` 与模型权重的 RTX 4060 环境完成 CPU/CUDA 单次测速，确认预检、输出日志、状态、重复启动阻止与取消任务。
 - 待合并复核：把最新 `master` 合入 `feature/dashboard` 后复核组员一 `optimizer.api.recommend` 签名与返回字段，重跑 65 项测试。
 - 范围外/增强项未做：模型聊天页与复杂实时曲线属于任务书增强项，本平台未实现。
-- 交付状态：两个仓库改动均在工作区，未提交、未推送、未创建 PR；本人检查后按 `03_handoff_and_commits.md` 建议提交序列提交并创建内部 PR。
+- 交付状态：两个仓库已按 11 个节点提交、逐节点推送并创建内部 PR（核心：https://github.com/Z-zjd/llama.cpp/pull/2；资料：https://github.com/Z-zjd/Qwen3-Inference-Optimization-Docs/pull/2）。
 
 ## 第 15 页 总结
 

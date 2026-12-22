@@ -35,8 +35,8 @@
 
 ## 交付状态摘要
 
-- 核心仓库：`course-qwen/dashboard/` 下服务层、视图层、入口、依赖清单、README 与 65 项测试已完成；**当前改动位于未提交工作区，尚未 commit/push/PR**。
-- 资料仓库：`platform/`、`report/dashboard/`、`slides/dashboard/` 已新增；其余目录未改动。
+- 核心仓库：`course-qwen/dashboard/` 下服务层、视图层、入口、依赖清单、README 与 65 项测试已完成；**已按 8 个节点提交并推送至 `feature/dashboard`，并创建内部 PR：https://github.com/Z-zjd/llama.cpp/pull/2**。
+- 资料仓库：`platform/`、`report/dashboard/`、`slides/dashboard/` 已新增并按 3 个节点提交、推送至 `docs/dashboard`，已创建内部 PR：https://github.com/Z-zjd/Qwen3-Inference-Optimization-Docs/pull/2；其余目录未改动。
 - 本机验证：`python -m unittest discover -s course-qwen/dashboard/tests -v` 65 项通过；Streamlit 启动并逐页检查，13 张截图已归档。
 - 待组长同机验证：实际 RTX 4060 上的 CPU/CUDA 单次测速（本机仅验证参数预览、预检、登记校验与测试替身进程的启动/取消/阻止重复流程），以及组员一接口合并后的最终联调复核。
 
