@@ -4,6 +4,8 @@
 
 本项目研究量化精度、CPU 线程数和 GPU 卸载层数对输入处理与逐词生成速度的影响。两阶段分别计时，固定模型、软件版本和输入长度后比较。
 
+[输入与许可核验](sources/inventory.md) · [项目决策与协作记录](meetings/decisions.md)
+
 ## 快速核验
 
 [双仓库安装与命令](https://github.com/Z-zjd/llama.cpp/tree/master/course-qwen) · [平台操作手册](platform/operation-manual.md) · [集成验收](report/dashboard/04_integration.md) · [优化分析](report/optimizer/README.md)
